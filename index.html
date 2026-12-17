@@ -136,8 +136,29 @@ main a:not(.mc):not(.mod){color:var(--ouro2)}
 .aba.on{background:var(--ouro2);color:#1b1600;border-color:var(--ouro2)}.aba.on span{background:#1b1600;color:var(--ouro2)}
 .aviso{border:1.5px solid var(--pe);background:rgba(224,72,72,.1);border-radius:12px;padding:10px 14px;margin:0 0 14px}
 @media print{.vbar,footer,.drop2,#pcolar,.bar,.abas,#sl,.lead,.aviso{display:none!important}body,.ped,.op,.card{background:#fff!important;color:#000!important}.ped{break-inside:avoid;border-color:#999}.op{border-color:#999}}
+.pc{border:1.5px solid var(--line);border-radius:14px;background:var(--card);margin:0 0 14px;overflow:hidden}
+.pc>header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--card2);border:0;color:inherit}
+.pc>header h3{margin:0;font:800 24px/1.1 "Barlow Condensed",sans-serif}.pc>header h3 span{display:block;font:500 15px Barlow,sans-serif;color:var(--mut)}
+.pc label.q{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mut)}
+.pc input{font:700 18px Barlow,sans-serif;width:7.5em;min-height:46px;padding:0 10px;border-radius:10px;border:1.5px solid var(--ouro2);background:var(--bg2);color:var(--ink);text-align:right}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 14px}
+.ord{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg2)}
+.ord.rec{border-color:var(--ok)}
+.ord h4{margin:0 0 6px;font:700 13px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;gap:6px}.ord h4 em{font-style:normal;color:var(--ok)}
+.ord ol{list-style:none;margin:0;padding:0}
+.ord li{display:grid;grid-template-columns:1.8em minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.ord li:first-child{border-top:0}
+.ord li i{font-style:normal;color:var(--mut);font-weight:700}
+.ord li b{display:block}.ord li small{color:var(--mut);font-size:13px}
+.ord li .r{text-align:end}
+.ord li.usa{background:color-mix(in srgb,var(--ouro2) 14%,transparent);border-radius:8px;padding-inline:6px}
+.ord li.fora{opacity:.45}
+.ord .sai{display:block;font-weight:800;color:var(--ouro2)}
+.ord .tot{margin-top:6px;font-weight:700}.ord .tot.fl{color:var(--pe)}
+.bloq{padding:0 14px 12px;font-size:14px;color:var(--pe)}
+@media(max-width:700px){.duas{grid-template-columns:1fr}}
 .drop2{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:2px dashed var(--line);border-radius:14px;padding:16px;margin:8px 0 12px;background:var(--card)}
-.drop2.on{border-color:var(--ouro2)}#pfile{position:absolute;opacity:0;width:1px;height:1px}
+.drop2.on{border-color:var(--ouro2)}#pfile,#efile{position:absolute;opacity:0;width:1px;height:1px}
 #pcolar summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 textarea{width:100%;font:15px/1.5 ui-monospace,Consolas,monospace;background:var(--bg2);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
 .pmsg{color:var(--at);margin:6px 0}
@@ -201,8 +222,11 @@ textarea{width:100%;font:15px/1.5 ui-monospace,Consolas,monospace;background:var
 <section id="s-moycana"><iframe id="fmoy" title="LOG.XM expedição Fábrica, Moycana e CD"></iframe></section>
 <section id="s-separacao">
 <h1>Separação de pedidos</h1>
-<p class="lead">Para cada item dos pedidos do dia, o sistema sugere o lote de duas formas: <b>Opção 1, zerar saldo</b> (usa primeiro os lotes com menos caixas, para limpar o estoque) e <b>Opção 2, vencimento</b> (FEFO: sai primeiro o que vence primeiro). Lote vencido nunca é sugerido.</p>
-<div class="card" id="sl"></div>
+<p class="lead">Jogue a planilha ENG (o estoque). Para cada produto aparecem as duas ordens de saída dos lotes: <b>Opção 1, zerar saldo</b> (menos caixas primeiro) e <b>Opção 2, validade</b> (vence primeiro, sai primeiro). Digite a quantidade do pedido do iApp e ele mostra exatamente quais lotes usar. Lote vencido nunca entra.</p>
+<label id="edrop" class="drop2" for="efile"><input id="efile" type="file" accept=".xlsx,.xls,.csv"><span class="btn" role="button">Jogar planilha ENG</span><span id="sl" class="mut"></span></label>
+<div id="pabas"></div>
+<div id="plista"></div>
+<details class="card" id="pvarios"><summary><b>Vários pedidos de uma vez</b> <span class="mut">(opcional: importar ou colar os itens dos pedidos)</span></summary>
 <h2>Pedidos do dia</h2>
 <label id="pdrop" class="drop2" for="pfile"><input id="pfile" type="file" accept=".xlsx,.xls,.csv"><span class="btn" role="button">Importar planilha de pedidos</span><span id="pfname" class="mut">ou arraste aqui o .xlsx / .csv de pedidos do ERP</span></label>
 <details class="card" id="pcolar"><summary><b>Ou cole os itens</b> <span class="mut">(uma linha por item: pedido, cliente, código, quantidade)</span></summary>
@@ -211,6 +235,7 @@ textarea{width:100%;font:15px/1.5 ui-monospace,Consolas,monospace;background:var
 <div class="bar"><button type="button" id="psep">Separar</button><button type="button" class="sec" id="pex">Usar exemplo</button></div></details>
 <div id="pmsg" class="pmsg"></div>
 <div id="sres"></div>
+</details>
 </section>
 <section id="s-res">
 <h1 id="rt"></h1>
@@ -262,7 +287,7 @@ const MODS=[
 {id:'conferencia',sub:'Acuracidade ERP x lote',ic:'check',cor:'#e0b840',g:'op',nome:'Conferência ERP',ativo:1,dor:'Estoque do ERP que não bate com a soma dos lotes.',ind:'Acuracidade ERP x lote (% de produtos que batem)'},
 {id:'validade',sub:'Ordem de saída por validade',ic:'cal',cor:'#4a9fd8',g:'op',nome:'Validade / FEFO',ativo:1,dor:'Produto vencendo ou saindo fora da ordem de validade.',ind:'Lotes vencidos, a vencer em 30/60/90 dias e volume em risco'},
 {id:'indicadores',sub:'Acuracidade, validade e histórico',ic:'chart',cor:'#2ea865',g:'ges',nome:'Indicadores',ativo:1,dor:'Ver como o CD está em um olhar, e se está melhorando.',ind:'Acuracidade ERP x lote, vencidos, a vencer e histórico'},
-{id:'separacao',nome:'Separação de pedidos',ativo:1,sub:'Lote sugerido: zerar saldo ou vencimento',ic:'pick',cor:'#2ea865',g:'op',dor:'Escolher o lote de cada item do pedido de venda.',ind:'Lotes zerados por dia e itens expedidos fora do FEFO'},
+{id:'separacao',nome:'Separação de pedidos',ativo:1,sub:'Ordem dos lotes: zerar saldo ou validade',ic:'pick',cor:'#2ea865',g:'op',dor:'Escolher o lote de cada item do pedido de venda.',ind:'Lotes zerados por dia e itens expedidos fora do FEFO'},
 {id:'recebimento',sub:'Tempo de doca e divergência',ic:'doca',cor:'#a8d95f',g:'op',nome:'Recebimento',dor:'Caminhão parado na doca, nota divergente, avaria na descarga.',ind:'Tempo de doca, % notas com divergência, avarias no recebimento',obs:['Hora que cada caminhão chega, começa e termina a descarga','Quantas notas chegam com diferença de quantidade ou lote','Quem confere e como (papel, coletor, de cabeça)']},
 {id:'expedicao',sub:'Saída no horário e erro de carga',ic:'truck',cor:'#b98ee0',g:'op',nome:'Expedição',dor:'Caminhão saindo atrasado ou carregado errado.',ind:'Saída no horário (OTD), erro de separação, tempo de carregamento',obs:['A que horas começa a separação e a que horas sai o 1º caminhão','Quantos pedidos voltam com erro ou falta','Se a separação respeita o FEFO ou pega o lote mais à mão']},
 {id:'inventario',sub:'Acuracidade física por endereço',ic:'inv',cor:'#4a9fd8',g:'op',nome:'Inventário cíclico',dor:'Saldo físico diferente do sistema.',ind:'Acuracidade física por endereço e por curva ABC',obs:['Se existe endereçamento (rua, prédio, nível) ou é por memória','Quando foi o último inventário e quanto deu de diferença','Quais produtos mais dão diferença']},
@@ -354,7 +379,7 @@ return {pk,falta:r>0?r:0}});
 const sobra=lotes.filter(l=>l.fx>=1&&l.fx<=2&&(est.get(l)||0)>0).length;
 return {res,zer:zer.size,linhas:res.reduce((s,x)=>s+x.pk.length,0),falta:res.filter(x=>x.falta>0).length,sobra}}
 let SA=null,SB=null,sepF='';
-function rSep(){if(!$('sl'))return;$('sl').innerHTML=lotes.length?`<b>Estoque usado:</b> ${esc(fileName)} · ${lotes.filter(l=>l.fx!==0).length} lotes disponíveis${lotes.some(l=>l.fx===0)?` (${lotes.filter(l=>l.fx===0).length} vencido bloqueado)`:''}. <a href="#conferencia">Carregar a planilha de lotes de hoje</a>`:'Carregue primeiro a planilha de lotes no módulo <a href="#conferencia">Conferência ERP</a>.';
+function rSep(){if(!$('sl'))return;$('sl').innerHTML=lotes.length?`Estoque: <b>${esc(fileName)}</b> · ${lotes.filter(l=>l.fx!==0&&l.s>0).length} lotes disponíveis${lotes.some(l=>l.fx===0)?` · ${lotes.filter(l=>l.fx===0).length} vencido bloqueado`:''}`:'ou arraste a planilha ENG aqui';rProd();
 if(!pedidos.length){$('sres').innerHTML='';return}
 SA=aloca('zerar');SB=aloca('fefo');const g=new Map();pedidos.forEach((it,i)=>{const kk=it.ped+'|'+it.cli;if(!g.has(kk))g.set(kk,{ped:it.ped,cli:it.cli,its:[]});g.get(kk).its.push(i)});
 const opv=(o,i,nome,rec)=>{const x=o.res[i];return `<div class="op${rec?' rec':''}"><h4>${nome}${rec?'<em>recomendada</em>':''}</h4>${x.pk.map(p=>`<div><span><span class="lt">${esc(p.l.lote)}</span>${p.zera?'<span class="zr">zera</span>':''}</span><span>${fmt(p.q)} · val ${fd(p.l.v)}</span></div>`).join('')}${x.falta?`<div class="fl"><span>Sem saldo para</span><span>${fmt(x.falta)}</span></div>`:''}${!x.pk.length&&!x.falta?'<div class="mut">Sem lote</div>':''}</div>`};
@@ -372,6 +397,23 @@ $('pex').onclick=()=>{const c=groups.filter(g=>g.lotes.length>1).slice(0,3);$('p
 function readPed(file){if(!file)return;$('pfname').textContent=file.name;const r=new FileReader();r.onload=e=>{try{if(typeof XLSX==='undefined')throw new Error('o leitor de planilhas não carregou (sem internet?)');const wb=XLSX.read(e.target.result,{type:'array'});const aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:null});const hh=(aoa.find(r=>Array.isArray(r)&&r.filter(c=>c!=null&&c!=='').length>=3)||[]).map(norm);if(hh.some(x=>x.includes('saldo lote'))&&hh.some(x=>x.includes('quantidade erp'))){load(aoa,file.name,true);pedidos=[];rSep();$('pmsg').textContent='Essa é a planilha de LOTES (estoque), não a de pedidos. Usei ela como estoque do dia. Agora importe a planilha de pedidos ou cole os itens.';return}setPedidos(lerPedidos(aoa))}catch(x){$('pmsg').textContent='Não consegui ler: '+x.message}};r.readAsArrayBuffer(file)}
 $('pfile').onchange=e=>readPed(e.target.files[0]);
 {const d=$('pdrop');['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('on')}));['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('on')}));d.addEventListener('drop',e=>readPed(e.dataTransfer.files[0]))}
+
+let sepP=null;const pq={};
+function ordena(av,modo,q){const L=[...av];if(modo==='zerar'){L.sort((a,b)=>a.s-b.s||(a.v||9e15)-(b.v||9e15));if(q>0){const ex=L.find(l=>l.s===q);if(ex){L.splice(L.indexOf(ex),1);L.unshift(ex)}}}else L.sort((a,b)=>(a.v||9e15)-(b.v||9e15)||a.s-b.s);return L}
+function plan(L,q){let r=q;return {it:L.map(l=>{let sai=0;if(r>0){sai=Math.min(l.s,r);r=Math.round((r-sai)*1000)/1000}return {l,sai}}),falta:q>0&&r>0?r:0}}
+function ordHtml(g,modo,q,rec){const av=g.lotes.filter(l=>l.fx!==0&&l.s>0),P=plan(ordena(av,modo,q),q);let n=0;
+return `<div class="ord${rec?' rec':''}"><h4>${modo==='zerar'?'Opção 1 · zerar saldo':'Opção 2 · validade'}${rec?'<em>recomendada</em>':''}</h4><ol>${P.it.map(x=>{const us=q>0&&x.sai>0;return `<li class="${q>0?(us?'usa':'fora'):''}"><i>${++n}º</i><span><b>${esc(x.l.lote)}</b><small>val ${fd(x.l.v)}${x.l.fx<=2?` · <span class="prox">vence em ${Math.round((x.l.v-hoje())/864e5)} dias</span>`:''}</small></span><span class="r">${us?`<span class="sai">sai ${fmt(x.sai)}${x.sai===x.l.s?' · zera':''}</span>`:''}<small>saldo ${fmt(x.l.s)}</small></span></li>`}).join('')}</ol>${q>0?(P.falta?`<div class="tot fl">Faltam ${fmt(P.falta)} ${esc(g.un)}: o estoque não cobre</div>`:`<div class="tot">${P.it.filter(x=>x.sai>0).length} lote(s) para ${fmt(q)} ${esc(g.un)}</div>`):''}</div>`}
+function cardP(g){const q=pq[g.cod]||0,av=g.lotes.filter(l=>l.fx!==0&&l.s>0),tot=av.reduce((s,l)=>s+l.s,0);const f=ordena(av,'fefo',0)[0],rec=f&&f.fx<=2;
+return `<div class="duas">${ordHtml(g,'zerar',q,!rec&&!!q)}${ordHtml(g,'fefo',q,rec)}</div>${g.venc.length?`<div class="bloq">Bloqueado, não expedir: ${g.venc.map(l=>`lote ${esc(l.lote)} (${fmt(l.s)}, venceu ${fd(l.v)})`).join(', ')}</div>`:''}`}
+function rProd(){if(!$('pabas'))return;const G=groups.filter(g=>g.lotes.some(l=>l.s>0));if(!G.length){$('pabas').innerHTML='';$('plista').innerHTML='<p class="mut">Jogue a planilha ENG para ver os lotes.</p>';return}
+if(sepP!==''&&!G.some(g=>g.cod===sepP))sepP=G[0].cod;
+$('pabas').innerHTML=`<div class="abas" role="tablist">${[{cod:''},...G].map(g=>`<button type="button" role="tab" class="aba${sepP===g.cod?' on':''}" data-p="${esc(g.cod)}" aria-selected="${sepP===g.cod}"${g.prod?` title="${esc(g.prod)}"`:''}>${g.cod?esc(g.cod):'Todos'} <span>${g.cod?g.lotes.filter(l=>l.fx!==0&&l.s>0).length:G.length}</span></button>`).join('')}</div>`;
+const L=sepP?G.filter(g=>g.cod===sepP):G;
+$('plista').innerHTML=L.map(g=>{const i=groups.indexOf(g),tot=g.lotes.filter(l=>l.fx!==0&&l.s>0).reduce((s,l)=>s+l.s,0);return `<div class="pc"><header><h3>${esc(g.cod)}<span>${esc(g.prod)} · ${fmt(tot)} ${esc(g.un)} disponíveis</span></h3><label class="q">Quantidade do pedido <input type="number" inputmode="decimal" min="0" step="any" data-g="${i}" id="pq-${i}" value="${pq[g.cod]||''}" placeholder="0"></label></header><div id="pr-${i}">${cardP(g)}</div></div>`}).join('');
+document.querySelectorAll('#pabas .aba').forEach(b=>b.onclick=()=>{sepP=b.dataset.p;rProd()});
+document.querySelectorAll('#plista input[data-g]').forEach(inp=>inp.oninput=()=>{const g=groups[+inp.dataset.g];const v=num(inp.value);pq[g.cod]=v>0?v:0;$('pr-'+inp.dataset.g).innerHTML=cardP(g)})}
+$('efile').onchange=e=>readFile(e.target.files[0]);
+{const d=$('edrop');['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('on')}));['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('on')}));d.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]))}
 
 nav();
 const u=ls.get('logxmcd.ultima',null);
