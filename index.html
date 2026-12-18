@@ -246,7 +246,7 @@ textarea{width:100%;font:15px/1.5 ui-monospace,Consolas,monospace;background:var
 <h1>Separação de pedidos</h1>
 <p class="lead">Jogue a planilha ENG (o estoque). Para cada produto aparecem as duas ordens de saída dos lotes: <b>Opção 1, zerar saldo</b> (menos caixas primeiro) e <b>Opção 2, validade</b> (vence primeiro, sai primeiro). Digite a quantidade do pedido do iApp e ele mostra exatamente quais lotes usar. Lote vencido nunca entra.</p>
 <label id="edrop" class="drop2" for="efile"><input id="efile" type="file" accept=".xlsx,.xls,.csv"><span class="btn" role="button">Jogar planilha ENG</span><span id="sl" class="mut"></span></label>
-<div class="dono" id="dono" role="group" aria-label="Dono dos lotes"><button type="button" data-d="n" aria-pressed="true">Lotes Fábrica</button><button type="button" data-d="p" aria-pressed="false">Lotes Cervam (final C)</button></div>
+<div class="dono" id="dono" role="group" aria-label="Dono dos lotes"><button type="button" data-d="n" aria-pressed="true">Lotes da Fábrica (sem C)</button><button type="button" data-d="p" aria-pressed="false">Lotes da Cervam (final C)</button></div>
 <div id="pabas"></div>
 <div id="plista"></div>
 <div id="bxl"></div>
@@ -262,11 +262,11 @@ textarea{width:100%;font:15px/1.5 ui-monospace,Consolas,monospace;background:var
 </details>
 </section>
 <section id="s-cervam">
-<h1>Cervam x Fábrica</h1>
-<p class="lead">Quanto do estoque é de cada dono. Lote com <b>C no final é Cervam</b>, sem C é <b>Fábrica</b>. Usa o saldo da última ENG, já descontando as baixas de expedição. Informe uma vez quantas caixas (ou barris) cabem num palete de cada produto: o sistema guarda.</p>
+<h1>Origem do estoque: Fábrica x Cervam</h1>
+<p class="lead">Todo o estoque é do CD. Aqui ele é dividido pela <b>origem dos paletes que abasteceram o CD</b>: lote <b>sem C saiu da Fábrica</b>, lote <b>com C no final saiu da Cervam</b>. Usa o saldo da última ENG, já descontando as baixas de expedição. Informe uma vez quantas caixas (ou barris) cabem num palete de cada produto: o sistema guarda.</p>
 <div class="donos" id="cvres"></div>
 <div class="bar"><button type="button" class="sec" id="cvcp">Copiar resumo</button></div>
-<div class="scroll"><table class="cvt"><thead><tr><th>Produto</th><th>Por palete</th><th class="n">Fábrica</th><th class="n">Paletes Fábrica</th><th class="n">Cervam</th><th class="n">Paletes Cervam</th></tr></thead><tbody id="cvtb"></tbody></table></div>
+<div class="scroll"><table class="cvt"><thead><tr><th>Produto</th><th>Por palete</th><th class="n">Da Fábrica</th><th class="n">Paletes da Fábrica</th><th class="n">Da Cervam</th><th class="n">Paletes da Cervam</th></tr></thead><tbody id="cvtb"></tbody></table></div>
 <p class="mut" id="cvsrc"></p>
 </section>
 <section id="s-res">
@@ -320,7 +320,7 @@ const MODS=[
 {id:'validade',sub:'Ordem de saída por validade',ic:'cal',cor:'#4a9fd8',g:'op',nome:'Validade / FEFO',ativo:1,dor:'Produto vencendo ou saindo fora da ordem de validade.',ind:'Lotes vencidos, a vencer em 30/60/90 dias e volume em risco'},
 {id:'indicadores',sub:'Acuracidade, validade e histórico',ic:'chart',cor:'#2ea865',g:'ges',nome:'Indicadores',ativo:1,dor:'Ver como o CD está em um olhar, e se está melhorando.',ind:'Acuracidade ERP x lote, vencidos, a vencer e histórico'},
 {id:'separacao',nome:'Separação de pedidos',ativo:1,sub:'Ordem dos lotes: zerar saldo ou validade',ic:'pick',cor:'#2ea865',g:'op',dor:'Escolher o lote de cada item do pedido de venda.',ind:'Lotes zerados por dia e itens expedidos fora do FEFO'},
-{id:'cervam',nome:'Cervam x Fábrica',ativo:1,sub:'Caixas e paletes de cada dono',ic:'pal',cor:'#b98ee0',g:'op',dor:'Saber quanto do estoque é da Cervam e quanto é da Fábrica.',ind:'Caixas e paletes por dono e por produto'},
+{id:'cervam',nome:'Origem: Fábrica x Cervam',ativo:1,sub:'Paletes que vieram de cada origem',ic:'pal',cor:'#b98ee0',g:'op',dor:'Saber quanto do estoque do CD veio da Fábrica e quanto veio da Cervam.',ind:'Caixas e paletes por origem e por produto'},
 {id:'recebimento',sub:'Tempo de doca e divergência',ic:'doca',cor:'#a8d95f',g:'op',nome:'Recebimento',dor:'Caminhão parado na doca, nota divergente, avaria na descarga.',ind:'Tempo de doca, % notas com divergência, avarias no recebimento',obs:['Hora que cada caminhão chega, começa e termina a descarga','Quantas notas chegam com diferença de quantidade ou lote','Quem confere e como (papel, coletor, de cabeça)']},
 {id:'expedicao',sub:'Saída no horário e erro de carga',ic:'truck',cor:'#b98ee0',g:'op',nome:'Expedição',dor:'Caminhão saindo atrasado ou carregado errado.',ind:'Saída no horário (OTD), erro de separação, tempo de carregamento',obs:['A que horas começa a separação e a que horas sai o 1º caminhão','Quantos pedidos voltam com erro ou falta','Se a separação respeita o FEFO ou pega o lote mais à mão']},
 {id:'inventario',sub:'Acuracidade física por endereço',ic:'inv',cor:'#4a9fd8',g:'op',nome:'Inventário cíclico',dor:'Saldo físico diferente do sistema.',ind:'Acuracidade física por endereço e por curva ABC',obs:['Se existe endereçamento (rua, prédio, nível) ou é por memória','Quando foi o último inventário e quanto deu de diferença','Quais produtos mais dão diferença']},
@@ -470,11 +470,11 @@ const palTxt=(q,pp)=>{if(!(pp>0))return '<span class="mut">–</span>';const p=q
 function cvCalc(){return groups.map(g=>{const u=unid(g),f=g.lotes.filter(l=>!l.parc).reduce((s,l)=>s+(l.sa??l.s??0),0)*u.f,c=g.lotes.filter(l=>l.parc).reduce((s,l)=>s+(l.sa??l.s??0),0)*u.f,pp=+PAL[g.cod]||0;return {g,u,f:Math.round(f*100)/100,c:Math.round(c*100)/100,pp}}).filter(x=>x.f||x.c)}
 function rCerv(){if(!$('cvtb'))return;const L=cvCalc();const soma=(k,u)=>L.filter(x=>x.u.u===u).reduce((s,x)=>s+x[k],0),pal=k=>L.filter(x=>x.pp>0).reduce((s,x)=>s+x[k]/x.pp,0),sem=k=>L.filter(x=>x[k]>0&&!(x.pp>0)).length;
 const bloco=(nome,k,cor)=>{const cx=soma(k,'cx'),br=soma(k,'barris'),pl=pal(k),s=sem(k);return `<div class="dn" style="--c:${cor}"><h3>${nome}</h3><div class="big"><div><b>${fmt(cx)}</b><span>caixas</span></div><div><b>${fmt(Math.round(pl*10)/10)}</b><span>paletes</span></div>${br?`<div><b>${fmt(Math.round(br*10)/10)}</b><span>barris</span></div>`:''}</div>${s?`<p>Falta o padrão de palete de ${s} produto${s>1?'s':''}: o total de paletes ainda não conta ${s>1?'eles':'ele'}.</p>`:''}</div>`};
-$('cvres').innerHTML=bloco('Fábrica','f','#e0b840')+bloco('Cervam','c','#b98ee0');
+$('cvres').innerHTML=bloco('Veio da Fábrica','f','#e0b840')+bloco('Veio da Cervam','c','#b98ee0');
 $('cvtb').innerHTML=L.map(x=>`<tr><td><b>${esc(x.g.cod)}</b><small>${esc(x.g.prod)} · ${esc(x.u.n)}</small></td><td><input type="number" inputmode="numeric" min="0" step="any" data-cv="${esc(x.g.cod)}" id="cv-${esc(x.g.cod)}" value="${x.pp||''}" placeholder="${x.u.u==='cx'?'cx':'barris'}/pal" aria-label="${x.u.u==='cx'?'Caixas':'Barris'} por palete de ${esc(x.g.cod)}"></td><td class="n">${x.f?fmt(x.f)+' '+x.u.u:'–'}</td><td class="n">${x.f?palTxt(x.f,x.pp):'–'}</td><td class="n">${x.c?fmt(x.c)+' '+x.u.u:'–'}</td><td class="n">${x.c?palTxt(x.c,x.pp):'–'}</td></tr>`).join('')+`<tr class="tt"><td>Total<small>caixas e paletes de todos os produtos</small></td><td></td><td class="n">${fmt(soma('f','cx'))}</td><td class="n">${fmt(Math.round(pal('f')*10)/10)}</td><td class="n">${fmt(soma('c','cx'))}</td><td class="n">${fmt(Math.round(pal('c')*10)/10)}</td></tr>`;
 $('cvsrc').textContent=`Planilha: ${fileName}${BX&&BX.it.length?` · descontando ${BX.it.length} baixa(s) de lote`:''}. Paletes: número com 1 casa e, embaixo, quantos cheios + caixas soltas.`;
 document.querySelectorAll('#cvtb input[data-cv]').forEach(i=>i.onchange=()=>{const v=num(i.value);if(v>0)PAL[i.dataset.cv]=v;else delete PAL[i.dataset.cv];ls.set('logxmcd.palete',PAL);const id=i.id;rCerv();const n=$(id);if(n)n.focus({preventScroll:true})})}
-cp('cvcp',()=>{const L=cvCalc();let s=`Estoque Cervam x Fábrica – ${fileName} – ${fd(hoje())}\n`;for(const [n,k] of [['FÁBRICA','f'],['CERVAM','c']]){s+=`\n${n}\n`;L.filter(x=>x[k]>0).forEach(x=>{s+=`  ${x.g.cod} ${x.g.prod}: ${fmt(x[k])} ${x.u.u}${x.pp>0?` = ${fmt(Math.round(x[k]/x.pp*10)/10)} paletes`:''}\n`});s+=`  Total: ${fmt(L.filter(x=>x.u.u==='cx').reduce((a,x)=>a+x[k],0))} caixas · ${fmt(Math.round(L.filter(x=>x.pp>0).reduce((a,x)=>a+x[k]/x.pp,0)*10)/10)} paletes\n`}return s},'Copiar resumo');
+cp('cvcp',()=>{const L=cvCalc();let s=`Estoque do CD por origem – ${fileName} – ${fd(hoje())}\n`;for(const [n,k] of [['VEIO DA FÁBRICA','f'],['VEIO DA CERVAM','c']]){s+=`\n${n}\n`;L.filter(x=>x[k]>0).forEach(x=>{s+=`  ${x.g.cod} ${x.g.prod}: ${fmt(x[k])} ${x.u.u}${x.pp>0?` = ${fmt(Math.round(x[k]/x.pp*10)/10)} paletes`:''}\n`});s+=`  Total: ${fmt(L.filter(x=>x.u.u==='cx').reduce((a,x)=>a+x[k],0))} caixas · ${fmt(Math.round(L.filter(x=>x.pp>0).reduce((a,x)=>a+x[k]/x.pp,0)*10)/10)} paletes\n`}return s},'Copiar resumo');
 $('efile').onchange=e=>readFile(e.target.files[0]);
 document.querySelectorAll('#dono button').forEach(b=>b.onclick=()=>{sepD=b.dataset.d;rProd()});
 {const d=$('edrop');['dragenter','dragover'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('on')}));['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('on')}));d.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]))}
